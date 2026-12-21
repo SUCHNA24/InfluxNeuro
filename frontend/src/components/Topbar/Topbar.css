@@ -1,0 +1,187 @@
+/* ==========================================================================
+   TOPBAR COMPONENT STYLES — Rose-Blush Frosted Header
+   ========================================================================== */
+
+.topbar {
+  height: var(--topbar-height);
+  background: rgba(253, 246, 248, 0.85);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .topbar {
+  background: rgba(29, 17, 24, 0.88);
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.topbar-crumb {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.search-box {
+  width: 270px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  background: var(--color-bg-elevated);
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.search-kbd {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-result-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  padding: 8px 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-result-btn:hover {
+  background: var(--color-lavender-lighter);
+}
+
+.search-result-btn strong {
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.search-result-btn span {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.search-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+  position: relative;
+  padding: var(--space-1);
+}
+
+.theme-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  display: inline-grid;
+  place-items: center;
+}
+
+.notification-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-lavender);
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.top-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gradient-avatar);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: var(--font-bold);
+  text-decoration: none;
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    height: var(--topbar-height-mobile);
+    padding: 0 var(--space-4);
+  }
+
+  .search-box {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: inline-grid;
+    place-items: center;
+    padding: var(--space-1);
+  }
+}
+
+@media (min-width: 681px) {
+  .mobile-menu {
+    display: none;
+  }
+}

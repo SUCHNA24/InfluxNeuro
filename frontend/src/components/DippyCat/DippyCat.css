@@ -1,0 +1,61 @@
+.dippy-cat-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dippy-cat-body {
+  transform-origin: 160px 260px;
+  animation: dippyBreathe 3.8s ease-in-out infinite;
+}
+
+.dippy-cat-paw {
+  transform-origin: 104px 228px;
+  animation: dippyWave 2.8s ease-in-out infinite;
+}
+
+.dippy-cat-svg.mood-happy .dippy-cat-paw {
+  animation-duration: 1.2s;
+}
+
+.dippy-cat-tail {
+  transform-origin: 224px 238px;
+  animation: dippyTail 4.4s ease-in-out infinite;
+}
+
+.dippy-cat-eyes {
+  transform-origin: 160px 136px;
+  animation: dippyBlink 4.8s infinite;
+}
+
+.dippy-cat-ear-left {
+  transform-origin: 100px 96px;
+  animation: dippyEar 6s ease-in-out infinite;
+}
+
+@keyframes dippyBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-4px) scaleY(1.015); }
+}
+
+@keyframes dippyWave {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-10deg); }
+  65% { transform: rotate(6deg); }
+}
+
+@keyframes dippyTail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes dippyBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.08); }
+}
+
+@keyframes dippyEar {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(-6deg); }
+  96% { transform: rotate(2deg); }
+}

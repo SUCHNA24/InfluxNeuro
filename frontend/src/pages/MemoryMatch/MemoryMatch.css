@@ -1,0 +1,178 @@
+.mmg-plum-stage {
+  position: relative;
+  min-height: calc(100vh - var(--topbar-height));
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.mmg-blossom-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(244, 179, 204, 0.45), transparent 45%),
+    radial-gradient(circle at 88% 80%, rgba(169, 211, 168, 0.35), transparent 48%),
+    linear-gradient(155deg, #fdf3f6 0%, #f6e1ea 55%, #f2e8df 100%);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .mmg-blossom-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(166, 82, 116, 0.3), transparent 45%),
+    linear-gradient(155deg, #1b1017 0%, #271722 100%);
+}
+
+.mmg-plum-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.mmg-top-toolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.mmg-stats-cluster,
+.mmg-controls-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.mmg-pill-btn,
+.mmg-info-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mmg-size-chip {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 6px 11px;
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+}
+
+.mmg-size-chip.active {
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: #ffffff;
+}
+
+.mmg-round-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-lavender);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Plum Tile Board ---- */
+
+.mmg-plum-board {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin: var(--space-2) auto;
+}
+
+.mmg-plum-board.size-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 470px;
+}
+
+.mmg-plum-board.size-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 520px;
+}
+
+.mmg-plum-board.size-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  max-width: 600px;
+  gap: 8px;
+}
+
+.mmg-plum-tile {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(155deg, #874460 0%, #6b2f48 100%);
+  color: rgba(255, 232, 240, 0.58);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 22px rgba(76, 35, 53, 0.2);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.mmg-plum-board.size-8 .mmg-plum-tile {
+  border-radius: 10px;
+}
+
+.mmg-plum-tile:hover:not(.is-faceup) {
+  transform: translateY(-2px);
+}
+
+.mmg-plum-tile.is-faceup {
+  background: linear-gradient(155deg, #fffafb 0%, #f9e6ee 100%);
+  border-color: #d9a7ba;
+  color: #b85378;
+  box-shadow: 0 8px 18px rgba(76, 35, 53, 0.12);
+}
+
+.mmg-plum-tile.is-matched {
+  background: linear-gradient(155deg, #f3faf5 0%, #e1f4e8 100%);
+  border-color: #6ab586;
+  color: #3e8a5c;
+}
+
+.mmg-win-banner {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.mmg-win-banner button {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  color: #ffffff;
+  padding: 7px 16px;
+  font-weight: var(--font-bold);
+}
+
+@media (max-width: 680px) {
+  .mmg-plum-board {
+    gap: 10px;
+  }
+}

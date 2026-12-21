@@ -1,0 +1,88 @@
+/* ==========================================================================
+   PLACEHOLDER PAGE STYLES
+   Uses design tokens from tokens.css
+   ========================================================================== */
+
+.page-container {
+  max-width: var(--content-max-width);
+  margin: auto;
+  padding: var(--space-9) var(--space-10) var(--space-7);
+}
+
+.coming-page {
+  min-height: 450px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4xl);
+  padding: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.coming-emoji {
+  font-size: 52px;
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-lavender);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  letter-spacing: 1.3px;
+}
+
+.coming-page h1 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  margin: var(--space-2) 0;
+  color: var(--color-text-primary);
+}
+
+.coming-page p {
+  max-width: 440px;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.soft-tag {
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  margin-bottom: var(--space-5);
+}
+
+.coming-page .primary-button {
+  margin-top: var(--space-5);
+  background: var(--color-lavender);
+  color: var(--color-white);
+}
+
+@media (max-width: 680px) {
+  .page-container {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .coming-page {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .coming-page h1 {
+    font-size: 28px;
+  }
+}

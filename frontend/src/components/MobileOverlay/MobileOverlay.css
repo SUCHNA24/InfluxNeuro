@@ -1,0 +1,18 @@
+/* ==========================================================================
+   MOBILE OVERLAY COMPONENT STYLES
+   ========================================================================== */
+
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  border: 0;
+  background: rgba(17, 22, 41, 0.46);
+}
+
+@media (max-width: 680px) {
+  .mobile-overlay {
+    display: block;
+  }
+}

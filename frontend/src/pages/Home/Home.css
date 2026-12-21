@@ -1,0 +1,493 @@
+.home-rose-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.hr-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hr-header-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 31px);
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.6px;
+}
+
+.hr-header-row p {
+  margin: 4px 0 0;
+  font-size: var(--text-xl);
+  color: var(--color-text-muted);
+}
+
+.hr-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hr-explore-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  color: #ffffff;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.hr-date-pill {
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-lighter);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+}
+
+/* ---- Prominent Quick Launch Strip ---- */
+
+.hr-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hr-quick-btn {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  padding: 10px 16px;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.hr-quick-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-lavender);
+}
+
+.hr-quick-btn.is-primary {
+  border: 0;
+  background: linear-gradient(135deg, #974366, #792d4d);
+  color: #ffffff;
+}
+
+/* ---- Top Bento ---- */
+
+.hr-top-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3.6fr);
+  gap: var(--space-5);
+}
+
+.hr-dippy-card {
+  background: linear-gradient(135deg, #fbeaf0 0%, #f4d6e2 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-6) var(--space-6) 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-4);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  min-height: 215px;
+}
+
+[data-theme="dark"] .hr-dippy-card {
+  background: linear-gradient(135deg, #351c2a 0%, #271520 100%);
+}
+
+.hr-dippy-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--space-6);
+  gap: 6px;
+}
+
+.hr-dippy-kicker {
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.9px;
+  color: var(--color-lavender);
+}
+
+.hr-dippy-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+}
+
+.hr-dippy-copy p {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-xl);
+  color: var(--color-text-secondary);
+  max-width: 340px;
+}
+
+.hr-dippy-go {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: var(--color-lavender);
+  color: #ffffff;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.hr-dippy-go:hover {
+  transform: translateX(3px);
+}
+
+.hr-dippy-art {
+  width: 195px;
+  align-self: flex-end;
+  margin-bottom: -14px;
+  flex-shrink: 0;
+}
+
+.hr-focus-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.hr-focus-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+}
+
+.hr-focus-ring-wrap {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  display: grid;
+  place-items: center;
+}
+
+.hr-focus-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hr-focus-center {
+  position: absolute;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.hr-focus-center strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--color-text-primary);
+}
+
+.hr-focus-center span {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+/* ---- 4 Mini Stat Cards ---- */
+
+.hr-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.hr-stat-tile {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hr-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hr-stat-icon.tone-rose { background: var(--color-lavender-lighter); color: var(--color-lavender); }
+.hr-stat-icon.tone-gold { background: var(--color-gold-light); color: var(--color-gold); }
+.hr-stat-icon.tone-peach { background: var(--color-peach-light); color: var(--color-peach); }
+.hr-stat-icon.tone-pink { background: #fde6ef; color: #d85a88; }
+
+.hr-stat-tile small {
+  display: block;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.hr-stat-tile strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--color-text-primary);
+}
+
+/* ---- Daily Mind Journey Card ---- */
+
+.hr-journey-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hr-journey-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.hr-journey-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hr-step-row {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hr-step-row.status-skipped {
+  opacity: 0.58;
+}
+
+.hr-step-row.status-done .hr-step-title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.hr-step-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-bg-elevated);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hr-step-check.is-done {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+}
+
+.hr-step-time {
+  min-width: 48px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--color-lavender);
+}
+
+.hr-step-title {
+  flex: 1;
+  min-width: 180px;
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.hr-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hr-step-skip {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+  padding: 5px 10px;
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hr-step-go {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  padding: 5px 13px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+}
+
+.hr-safety-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 14px;
+  background: var(--color-lavender-lighter);
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+}
+
+.hr-safety-footer svg {
+  color: var(--color-lavender);
+  flex-shrink: 0;
+}
+
+.hr-mission-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hr-mission-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hr-mission-left h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+}
+
+.hr-mission-left p {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+}
+
+.hr-mission-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hr-mission-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  color: var(--color-text-secondary);
+}
+
+.hr-mission-track {
+  width: 90px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-lighter);
+  overflow: hidden;
+}
+
+.hr-mission-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+}
+
+.hr-continue-btn {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender);
+  color: #ffffff;
+  padding: 9px 22px;
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  box-shadow: var(--shadow-sm);
+}
+
+.hr-continue-btn:hover {
+  opacity: 0.92;
+}
+
+@media (max-width: 980px) {
+  .hr-top-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .hr-dippy-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hr-dippy-art {
+    align-self: center;
+  }
+
+  .hr-stats-row {
+    grid-template-columns: 1fr;
+  }
+}

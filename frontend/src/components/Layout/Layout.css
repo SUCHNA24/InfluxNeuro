@@ -1,0 +1,23 @@
+/* ==========================================================================
+   LAYOUT COMPONENT STYLES
+   Uses design tokens from tokens.css
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+}
+
+.main-content {
+  width: calc(100% - var(--sidebar-width));
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+}
+
+/* Mobile styles */
+@media (max-width: 680px) {
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+  }
+}

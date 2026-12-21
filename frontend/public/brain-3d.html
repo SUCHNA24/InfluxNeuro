@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inside Your Brain – 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#070a14;--card:rgba(14,20,38,.82);--tx:#e8ecf8;--mu:#9aa6c7;--ac:#4cc3ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;padding:12px 14px 0;pointer-events:none;z-index:2}
+h1{font-size:18px;margin:0 0 8px;font-weight:700}
+nav{display:flex;gap:8px;overflow-x:auto;pointer-events:auto;padding-bottom:4px}
+nav button{flex:none;border:1px solid #2a3558;background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#04121c;border-color:var(--ac);font-weight:700}
+#panel{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:520px;background:var(--card);backdrop-filter:blur(8px);border:1px solid #2a3558;border-radius:16px;padding:14px 16px;z-index:2;max-height:46vh;overflow:auto}
+#panel h2{margin:0 0 6px;font-size:17px}
+#panel p{margin:0 0 8px;font-size:14px;line-height:1.5;color:var(--mu)}
+#panel ul{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--tx)}
+.bars{display:grid;grid-template-columns:62px 1fr;gap:5px 8px;font-size:12px;color:var(--mu);align-items:center}
+.bar{height:8px;background:#1a2340;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:50%;background:var(--ac);transition:width 1.2s,background 1.2s}
+#cap{color:var(--ac);font-size:13px;font-weight:600;min-height:18px;margin-bottom:6px}
+small{display:block;margin-top:8px;color:#6f7ba0;font-size:11px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header><h1>🧠 Inside Your Brain</h1>
+<nav id="nav"></nav></header>
+<div id="panel"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const MODES={
+overview:{t:'How the brain works',p:'Your brain has about 86 billion neurons. Each one talks to thousands of others by sending tiny electrical signals. Thoughts, movement, feelings and memories are all patterns of these signals flowing through connections.',l:['Frontal lobe: planning, focus, decisions','Hippocampus: makes new memories','Amygdala: emotions and fear','Cerebellum: balance and movement'],s:[50,50,50,30]},
+neuron:{t:'One neuron',p:'A neuron is a signal-passing cell. Watch the pulse travel from left to right.',l:['Dendrites (branches): receive signals','Soma (cell body): adds them up','Axon + myelin: fast cable that carries the spike','Synapse: releases chemicals (neurotransmitters) to the next neuron'],s:[50,50,50,30]},
+memory:{t:'How memory works',p:'A memory is a pathway of neurons that fire together. The more a pathway is used, the stronger its synapses become: "neurons that fire together, wire together".',l:['1. Encoding: hippocampus links what you see, hear and feel','2. Consolidation: sleep replays it and moves it into long-term storage','3. Recall: the same pathway lights up again, and gets stronger each time'],s:[60,80,55,25]},
+good:{t:'When you do productive things',p:'Learning, exercise, good sleep, reading, meditation and helping others reward the brain with dopamine and BDNF (a brain growth protein). Connections strengthen and new ones grow. This is called neuroplasticity.',l:['Stronger focus and memory','Hippocampus and prefrontal cortex stay healthy','Stress hormone cortisol stays low','Mood and motivation improve'],s:[90,90,85,20]},
+bad:{t:'When you do harmful things',p:'Chronic stress, sleep loss, endless scrolling, drugs, alcohol or constant negativity flood the brain with cortisol or cheap dopamine. Unused connections get pruned and the memory and focus areas weaken.',l:['Weaker focus and self-control','Poorer memory (hippocampus is stress-sensitive)','Craving for quick rewards, less joy in normal things','Anxiety and low mood increase'],s:[25,30,25,90]}
+};
+const NAMES={overview:'Brain',neuron:'Neuron',memory:'Memory',good:'Productive ✅',bad:'Harmful ⚠️'};
+let mode='overview';
+const nav=document.getElementById('nav'),panel=document.getElementById('panel');
+Object.keys(NAMES).forEach(k=>{const b=document.createElement('button');b.textContent=NAMES[k];b.onclick=()=>setMode(k);b.id='b_'+k;nav.appendChild(b)});
+
+function renderPanel(m){
+  const M=MODES[m];
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='b_'+m));
+  const lab=['Focus','Memory','Mood','Stress'];
+  panel.innerHTML=`<h2>${M.t}</h2><div id="cap"></div><p>${M.p}</p><ul>${M.l.map(x=>'<li>'+x+'</li>').join('')}</ul>
+  <div class="bars">${lab.map((n,i)=>`<span>${n}</span><div class="bar"><i id="s${i}" style="width:${M.s[i]}%;background:${i==3?'#ff6b6b':m=='bad'?'#ff6b6b':m=='good'?'#3de8a0':'#4cc3ff'}"></i></div>`).join('')}</div>
+  <small>Simplified for learning. The brain can recover and rewire at any age.</small>`;
+}
+
+if(typeof THREE==='undefined'){
+  function setMode(m){mode=m;renderPanel(m)}
+  setMode('overview');
+  const cap=document.getElementById('cap');
+  if(cap)cap.textContent='3D WebGL view unavailable offline — showing educational guide.';
+}else{
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,.1,100);
+let dist=7.5,rotY=0.5,rotX=0.15,auto=true;
+function resize(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+let drag=false,lx=0,ly=0;
+cv.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY});
+addEventListener('pointerup',()=>{drag=false});
+addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lx)*.008;rotX=Math.max(-1.2,Math.min(1.2,rotX+(e.clientY-ly)*.008));lx=e.clientX;ly=e.clientY});
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3.5,Math.min(14,dist+e.deltaY*.005))},{passive:false});
+
+const sc=document.createElement('canvas');sc.width=sc.height=64;
+const g=sc.getContext('2d').createRadialGradient(32,32,0,32,32,32);
+g.addColorStop(0,'#fff');g.addColorStop(.35,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');
+sc.getContext('2d').fillStyle=g;sc.getContext('2d').fillRect(0,0,64,64);
+const tex=new THREE.CanvasTexture(sc);
+
+// ---------- BRAIN ----------
+const brain=new THREE.Group();S.add(brain);
+const N=300,P=[];
+while(P.length<N){
+  const x=Math.random()*2-1,y=Math.random()*2-1,z=Math.random()*2-1;
+  if(x*x+y*y+z*z>1)continue;
+  const sx=x<0?-1:1;
+  P.push(new THREE.Vector3(sx*(.12+Math.abs(x)*1.7),y*1.15-(z<-.3?.25*Math.abs(y):0)+(y>0?.1:0),z*2));
+}
+const E=[],adj=P.map(()=>[]);
+const seen=new Set();
+P.forEach((p,i)=>{
+  P.map((q,j)=>[p.distanceTo(q),j]).sort((a,b)=>a[0]-b[0]).slice(1,5).forEach(([,j])=>{
+    const k=Math.min(i,j)+'_'+Math.max(i,j);if(seen.has(k))return;seen.add(k);
+    const mid=P[i].clone().add(P[j]).multiplyScalar(.5);
+    const hip=mid.length()<.7;
+    E.push({a:i,b:j,s:.3,kill:Math.random(),hip,c:[.3,.7,1]});
+    adj[i].push([E.length-1,0]);adj[j].push([E.length-1,1]);
+  });
+});
+const lp=new Float32Array(E.length*6),lc=new Float32Array(E.length*6);
+E.forEach((e,i)=>{P[e.a].toArray(lp,i*6);P[e.b].toArray(lp,i*6+3)});
+const lg=new THREE.BufferGeometry();
+lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+lg.setAttribute('color',new THREE.BufferAttribute(lc,3));
+brain.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+const np=new Float32Array(N*3),nc=new Float32Array(N*3);
+P.forEach((p,i)=>p.toArray(np,i*3));
+const ng=new THREE.BufferGeometry();
+ng.setAttribute('position',new THREE.BufferAttribute(np,3));
+ng.setAttribute('color',new THREE.BufferAttribute(nc,3));
+brain.add(new THREE.Points(ng,new THREE.PointsMaterial({size:.16,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+const PN=70,pl=[];
+for(let i=0;i<PN;i++){const n=Math.floor(Math.random()*N);pl.push({e:adj[n][0][0],d:adj[n][0][1],t:Math.random()})}
+const pp=new Float32Array(PN*3),pc=new Float32Array(PN*3);
+const pg=new THREE.BufferGeometry();
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+brain.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.3,map:tex,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+
+// ---------- NEURON ----------
+const neu=new THREE.Group();S.add(neu);neu.visible=false;
+S.add(new THREE.AmbientLight(0x6070a0,.9));
+const pt=new THREE.PointLight(0xffffff,1.2,40);pt.position.set(4,5,8);S.add(pt);
+const mat=(c,em)=>new THREE.MeshStandardMaterial({color:c,emissive:em||0,roughness:.5});
+const soma=new THREE.Mesh(new THREE.SphereGeometry(.55,32,32),mat(0x3a7bd5,0x0a1f55));neu.add(soma);
+const nuc=new THREE.Mesh(new THREE.SphereGeometry(.2,16,16),mat(0xffcc66,0x553300));neu.add(nuc);
+function tube(pts,r,c){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,r,8),mat(c,0x0a1530))}
+function branch(o,d,depth,r){
+  const pts=[o.clone()];let cur=o.clone();
+  for(let i=0;i<3;i++){cur=cur.clone().add(d.clone().multiplyScalar(.45)).add(new THREE.Vector3((Math.random()-.5)*.35,(Math.random()-.5)*.35,(Math.random()-.5)*.35));pts.push(cur)}
+  neu.add(tube(pts,r,0x4aa0ff));
+  if(depth>0){for(let k=0;k<2;k++)branch(cur,d.clone().add(new THREE.Vector3((Math.random()-.5)*1.1,(Math.random()-.5)*1.1,(Math.random()-.5)*1.1)).normalize(),depth-1,r*.7)}
+}
+for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2;branch(new THREE.Vector3(-.4,Math.cos(a)*.3,Math.sin(a)*.3),new THREE.Vector3(-1,Math.cos(a)*.8,Math.sin(a)*.8).normalize(),1,.05)}
+neu.add(tube([new THREE.Vector3(.5,0,0),new THREE.Vector3(2,.15,0),new THREE.Vector3(4,-.1,0),new THREE.Vector3(5.2,0,0)],.07,0xcfd8ee));
+for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.55,16),mat(0xffb347,0x3a2000));m.rotation.z=Math.PI/2;m.position.set(1.1+i*.8,i%2?-.03:.1,0);neu.add(m)}
+const terms=[];
+[[.7,.6],[.7,-.6],[1,.2],[1,-.25]].forEach(([dx,dy],i)=>{
+  const s=new THREE.Vector3(5.2,0,0),e=new THREE.Vector3(5.2+dx,dy,(i-1.5)*.3);
+  neu.add(tube([s,s.clone().lerp(e,.5),e],.05,0xcfd8ee));
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.12,12,12),mat(0xff6b9d,0x550022));b.position.copy(e);neu.add(b);terms.push(e);
+});
+const sig=new THREE.Mesh(new THREE.SphereGeometry(.2,16,16),new THREE.MeshBasicMaterial({color:0xffee66}));neu.add(sig);
+const vN=40,vp=new Float32Array(vN*3),vg=new THREE.BufferGeometry(),vd=[];
+vg.setAttribute('position',new THREE.BufferAttribute(vp,3));
+for(let i=0;i<vN;i++)vd.push({t:Math.random(),a:terms[i%4]});
+neu.add(new THREE.Points(vg,new THREE.PointsMaterial({size:.16,map:tex,color:0xff9ec0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})));
+neu.position.set(-2.6,0,0);
+
+const TC={overview:[.3,.7,1],neuron:[.3,.7,1],memory:[.3,.7,1],good:[.2,1,.6],bad:[1,.25,.25]};
+const NODEC=[.5,.8,1];
+let stage=0,stageT=0;
+function setMode(m){
+  mode=m;
+  renderPanel(m);
+  brain.visible=m!=='neuron';neu.visible=m==='neuron';
+  dist=m==='neuron'?10:7.5;
+}
+setMode('overview');
+
+const clk=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  const dt=Math.min(clk.getDelta(),.05),T=clk.elapsedTime;
+  if(auto)rotY+=dt*.15;
+  cam.position.set(Math.sin(rotY)*Math.cos(rotX)*dist,Math.sin(rotX)*dist,Math.cos(rotY)*Math.cos(rotX)*dist);
+  cam.lookAt(0,0,0);
+  if(mode==='neuron'){
+    const t=(T%4)/4,x=-2.2+t*(8.2);
+    sig.position.set(x,0,0);
+    const cap=document.getElementById('cap');
+    const msg=t<.2?'Dendrites receive signals':t<.3?'Soma adds them up':t<.8?'Spike travels down the myelinated axon':'Synapse releases neurotransmitters';
+    if(cap&&cap.textContent!==msg)cap.textContent=msg;
+    soma.material.emissive.setRGB(0.04+(t>.15&&t<.35?.6:0),.12,.33);
+    vd.forEach((v,i)=>{const k=t>.78?((t-.78)*4+v.t)%1:2;
+      if(k<1){const e=v.a;vp[i*3]=e.x+k*.9;vp[i*3+1]=e.y+(v.t-.5)*.4*k;vp[i*3+2]=e.z}else{vp[i*3]=vp[i*3+1]=vp[i*3+2]=999}});
+    vg.attributes.position.needsUpdate=true;
+  }else{
+    brain.scale.setScalar(1+.012*Math.sin(T*(mode==='bad'?4:1.5)));
+    const tc=TC[mode],cap=document.getElementById('cap');
+    if(mode==='memory'){stageT+=dt;if(stageT>3.5){stageT=0;stage=(stage+1)%3}
+      const m=['Step 1: Encoding','Step 2: Consolidation (during sleep)','Step 3: Recall'][stage];if(cap&&cap.textContent!==m)cap.textContent=m;}
+    else if(cap){const m=mode==='good'?'Connections growing stronger':mode==='bad'?'Connections fading and misfiring':'';if(cap.textContent!==m)cap.textContent=m}
+    const nodeB=new Float32Array(N);
+    E.forEach((e,i)=>{
+      let tg,col;
+      if(mode==='overview'){tg=.5;col=tc}
+      else if(mode==='memory'){if(e.hip){tg=stage===1?.7+.3*Math.sin(T*6):1;col=[1,.8,.3]}else{tg=.15;col=tc}}
+      else if(mode==='good'){tg=.7+.3*Math.sin(T*2+i*.3);col=tc}
+      else{tg=e.kill<.6?.05:(Math.random()<.04?.9:.3);col=tc}
+      e.s+=(tg-e.s)*(mode==='bad'?.25:.04);
+      for(let k=0;k<3;k++)e.c[k]+=(col[k]-e.c[k])*.05;
+      const o=i*6;for(let k=0;k<3;k++){lc[o+k]=lc[o+3+k]=e.c[k]*e.s}
+      nodeB[e.a]+=e.s;nodeB[e.b]+=e.s;
+    });
+    for(let i=0;i<N;i++){const b=Math.min(1,nodeB[i]/3.5)*(mode==='bad'&&Math.random()<.05?.2:1);
+      const c=mode==='memory'&&P[i].length()<.7?[1,.8,.3]:mode==='good'?[.5,1,.8]:mode==='bad'?[1,.5,.5]:NODEC;
+      nc[i*3]=c[0]*b;nc[i*3+1]=c[1]*b;nc[i*3+2]=c[2]*b}
+    lg.attributes.color.needsUpdate=true;ng.attributes.color.needsUpdate=true;
+    const sp=mode==='good'?1.6:mode==='bad'?.35:mode==='memory'?1.1:.8;
+    pl.forEach((p,i)=>{
+      p.t+=dt*sp*1.5;
+      if(p.t>=1){const e=E[p.e],n=p.d?e.a:e.b,L=adj[n];
+        if(mode==='memory'&&stage!==0){const h=L.filter(([ei])=>E[ei].hip);if(h.length){const q=h[Math.floor(Math.random()*h.length)];p.e=q[0];p.d=q[1];p.t=0;return}}
+        const q=L[Math.floor(Math.random()*L.length)];p.e=q[0];p.d=q[1];p.t=0}
+      const e=E[p.e],A=P[p.d?e.b:e.a],B=P[p.d?e.a:e.b];
+      pp[i*3]=A.x+(B.x-A.x)*p.t;pp[i*3+1]=A.y+(B.y-A.y)*p.t;pp[i*3+2]=A.z+(B.z-A.z)*p.t;
+      const vis=mode==='bad'?(i%3===0?.8:.0):1,c=mode==='memory'?[1,.9,.5]:mode==='good'?[.6,1,.8]:mode==='bad'?[1,.4,.4]:[1,1,1];
+      pc[i*3]=c[0]*vis;pc[i*3+1]=c[1]*vis;pc[i*3+2]=c[2]*vis});
+    pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+  }
+  R.render(S,cam);
+}
+loop();
+}
+</script>
+</body>
+</html>
