@@ -3,15 +3,17 @@ import {
   Home,
   MessageCircle,
   Gamepad2,
-  Brain,
   Heart,
+  HeartHandshake,
   Flower2,
   TrendingUp,
+  PhoneCall,
   Compass,
   Settings,
   X,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import synqoraLogo from '../../assets/synqora-logo.png';
 import './Sidebar.css';
 
 type NavItem = {
@@ -22,12 +24,14 @@ type NavItem = {
 
 const navigation: NavItem[] = [
   { name: 'Home', path: '/', icon: Home },
+  { name: 'First-Aid Room', path: '/first-aid', icon: HeartHandshake },
   { name: 'AI Buddy', path: '/ai-buddy', icon: MessageCircle },
   { name: 'Memory & Adventure', path: '/memory-lab', icon: Gamepad2 },
-  { name: 'Mind Check', path: '/mind-check', icon: Heart },
+  { name: 'Mind Check & Tools', path: '/mind-check', icon: Heart },
   { name: 'Mind & Motion', path: '/mind-motion', icon: Flower2 },
   { name: 'My Growth', path: '/my-growth', icon: TrendingUp },
-  { name: 'Explore SYNQORA', path: '/explore', icon: Compass },
+  { name: 'Support & Help', path: '/support', icon: PhoneCall },
+  { name: 'Explore InfluxNeuro', path: '/explore', icon: Compass },
 ];
 
 export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -40,11 +44,11 @@ export function Sidebar({ isOpen, onClose }: { isOpen: boolean; onClose: () => v
       aria-label="Main navigation"
     >
       <div className="brand">
-        <div className="brand-symbol" aria-hidden="true">
-          <Brain size={21} />
+        <div className="brand-symbol">
+          <img src={synqoraLogo} alt="InfluxNeuro logo" className="brand-logo-img" />
         </div>
         <div>
-          <h2>SYNQORA</h2>
+          <h2>InfluxNeuro</h2>
         </div>
         <button
           className="mobile-close"

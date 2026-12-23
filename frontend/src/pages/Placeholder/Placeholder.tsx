@@ -64,7 +64,7 @@ export function Placeholder({ page }: PlaceholderProps) {
         <div className="coming-emoji" style={{ color: `var(--color-${item.color})` }} aria-hidden="true">
           <Icon size={52} />
         </div>
-        <div className="eyebrow">SYNQORA WORKSPACE</div>
+        <div className="eyebrow">INFLUXNEURO WORKSPACE</div>
         <h1>{item.title}</h1>
         <p>{item.description}</p>
         <span className="soft-tag">Development in progress</span>

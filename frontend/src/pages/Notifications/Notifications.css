@@ -1,0 +1,345 @@
+.nt-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.nt-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.nt-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: var(--font-extrabold);
+  letter-spacing: 0.9px;
+  color: var(--color-lavender);
+  margin-bottom: 4px;
+}
+
+.nt-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 31px);
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+}
+
+.nt-sub {
+  margin-bottom: 0;
+}
+
+.nt-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nt-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.nt-pill-btn.is-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #974366, #792d4d);
+  color: #ffffff;
+}
+
+.nt-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.nt-tab-btn {
+  flex: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-secondary);
+  padding: 7px 15px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.nt-tab-btn[aria-selected="true"] {
+  background: var(--color-lavender);
+  border-color: var(--color-lavender);
+  color: #ffffff;
+}
+
+.nt-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.nt-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nt-card,
+.nt-empty-card,
+.nt-side-card,
+.nt-safe-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.nt-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color var(--transition-fast);
+}
+
+.nt-card.is-unread {
+  border-color: var(--color-lavender-muted);
+  background: linear-gradient(135deg, var(--color-bg-elevated), rgba(139, 59, 92, 0.04));
+}
+
+.nt-card-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.nt-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nt-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nt-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nt-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-lavender);
+  flex-shrink: 0;
+}
+
+.nt-card-top h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--color-text-primary);
+}
+
+.nt-time {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.nt-card-body p {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.nt-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.nt-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.nt-open-btn:hover {
+  background: var(--color-lavender);
+  color: #ffffff;
+}
+
+.nt-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.nt-ghost-btn.is-danger:hover {
+  color: #b4425c;
+  border-color: #d98d9d;
+}
+
+.nt-empty-card {
+  text-align: center;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+}
+
+.nt-empty-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.nt-empty-card p {
+  margin: 0;
+}
+
+.nt-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.nt-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--space-5);
+}
+
+.nt-side-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--color-text-primary);
+}
+
+.nt-side-sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.nt-toggle-row {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.nt-toggle-row strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.nt-toggle-row span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.nt-toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-lavender);
+}
+
+.nt-quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nt-quick-links button {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  padding: 8px 10px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nt-safe-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-lavender);
+}
+
+.nt-safe-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .nt-grid {
+    grid-template-columns: 1fr;
+  }
+}

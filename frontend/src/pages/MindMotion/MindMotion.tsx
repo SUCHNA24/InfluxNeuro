@@ -1,20 +1,28 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Clock, Pause, Play, RotateCcw } from 'lucide-react';
 import meditationArt from '../../assets/wellness-meditation-art.jpg';
 import { BrainExplorer3D } from '../../components/BrainExplorer3D/BrainExplorer3D';
+import { EmotionalCheckIn } from '../../components/EmotionalCheckIn/EmotionalCheckIn';
 import './MindMotion.css';
 
-type Category = 'All' | 'Breathing' | 'Meditation' | 'Yoga' | 'Stretching';
+type Category = 'All' | 'Mood Check-in' | 'Breathing' | 'Meditation' | 'Yoga' | 'Stretching';
 
 type ActivityItem = {
   id: string;
-  category: Exclude<Category, 'All'>;
+  category: Exclude<Category, 'All' | 'Mood Check-in'>;
   title: string;
   duration: string;
   emoji: string;
 };
 
-const CATEGORIES: Category[] = ['All', 'Breathing', 'Meditation', 'Yoga', 'Stretching'];
+const CATEGORIES: Category[] = [
+  'All',
+  'Mood Check-in',
+  'Breathing',
+  'Meditation',
+  'Yoga',
+  'Stretching',
+];
 
 const SIDE_ACTIVITIES: ActivityItem[] = [
   { id: 'yoga', category: 'Yoga', title: 'Morning Yoga', duration: '10 min', emoji: '🧘‍♀️' },
@@ -28,6 +36,7 @@ export function MindMotion() {
   const [remaining, setRemaining] = useState(300);
   const [tick, setTick] = useState(0);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const breathRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!running) return;
@@ -54,6 +63,9 @@ export function MindMotion() {
       ? SIDE_ACTIVITIES
       : SIDE_ACTIVITIES.filter((a) => a.category === category);
 
+  const showMovementGrid = category !== 'Mood Check-in';
+  const showEmotionalCheckIn = category === 'All' || category === 'Mood Check-in';
+
   return (
     <div className="page-container mm-rose-page">
       <header className="mm-rose-header">
@@ -61,7 +73,7 @@ export function MindMotion() {
           Mind &amp; Motion <span aria-hidden="true">🪷</span>
         </h1>
         <p className="page-description mm-rose-sub">
-          Relax, breathe, move, and recharge.
+          Relax, breathe, move, reflect on your mood, and recharge.
         </p>
       </header>
 
@@ -80,7 +92,8 @@ export function MindMotion() {
         ))}
       </div>
 
-      <div className="mm-rose-grid">
+      {showMovementGrid && (
+        <div ref={breathRef} className="mm-rose-grid">
         {/* Left Feature Card: 4-7-8 Breathing */}
         <article className="mm-breath-card" aria-labelledby="mm-breath-heading">
           <div className="mm-breath-copy">
@@ -162,6 +175,18 @@ export function MindMotion() {
           })}
         </div>
       </div>
+      )}
+
+      {showEmotionalCheckIn && (
+        <EmotionalCheckIn
+          onExploreBreathing={() => {
+            setCategory('Breathing');
+            requestAnimationFrame(() => {
+              breathRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }}
+        />
+      )}
 
       {/* Interactive 3D Brain Explorer */}
       <BrainExplorer3D />

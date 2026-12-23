@@ -1,22 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Bell, HeartHandshake, Menu, Moon, PhoneCall, Search, Sun } from 'lucide-react';
 import { applyTheme, getStoredTheme, subscribeThemeChange } from '../../utils/theme';
 import type { ThemeMode } from '../../utils/theme';
 import './Topbar.css';
 
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Home',
+  '/first-aid': 'Emotional First-Aid Room',
   '/ai-buddy': 'AI Buddy',
   '/memory-lab': 'Memory & Adventure',
-  '/mind-check': 'Mind Check',
+  '/mind-check': 'Mind Check & Guided Tools',
   '/mind-motion': 'Mind & Motion',
   '/my-growth': 'My Growth',
+  '/support': 'Support & Helplines',
+  '/notifications': 'Notifications',
   '/explore': 'Beyond Brain Games',
   '/settings': 'Settings',
 };
 
 const SEARCH_ITEMS = [
+  { title: 'Emotional First-Aid Room', hint: 'Calm space when overwhelmed, anxious, or stuck', path: '/first-aid' },
+  { title: 'Tele-MANAS (14416) & Support', hint: '24×7 helpline, crisis assistance & trusted contacts', path: '/support' },
   { title: 'Home Dashboard', hint: 'Daily Mind Journey & quick actions', path: '/' },
   { title: 'AI Buddy (Dippy)', hint: '5 conversation modes in EN / HI / Hinglish', path: '/ai-buddy' },
   { title: 'Memory & Adventure', hint: 'All memory games, Mindland RPG, XP & missions', path: '/memory-lab' },
@@ -24,10 +29,11 @@ const SEARCH_ITEMS = [
   { title: 'Memory Match', hint: 'Visual card pair matching game', path: '/memory-lab/game/Memory Match' },
   { title: 'Number Recall', hint: 'Working memory number sequence practice', path: '/memory-lab/game/Number Recall' },
   { title: 'Mindland RPG', hint: 'Mimo & the Memory Crystals 5-realm quest', path: '/memory-lab' },
-  { title: 'Mind Check', hint: 'Mood, sleep, stress & journal check-in', path: '/mind-check' },
-  { title: '4-7-8 Breathing & 3D Brain', hint: 'Mind & Motion relaxation + Inside Your Brain 3D', path: '/mind-motion' },
-  { title: 'My Growth', hint: 'Mood journey, stats & activity analytics', path: '/my-growth' },
-  { title: 'Explore SYNQORA', hint: 'Overview, pricing, safety & roadmap', path: '/explore' },
+  { title: 'Mind Check & Guided Tools', hint: 'CBT Thought Explorer, Small Steps, Problem Solver & check-in', path: '/mind-check' },
+  { title: 'Mind & Motion, Mood & 3D Brain', hint: '4-7-8 Breathing, Emotional Check-in & 3D Brain', path: '/mind-motion' },
+  { title: 'My Growth & Wellness Journey', hint: 'Sleep, stress, reflections, goals & activity analytics', path: '/my-growth' },
+  { title: 'Explore InfluxNeuro', hint: 'Research evidence, approaches, pricing & safety', path: '/explore' },
+  { title: 'Notifications', hint: 'Gentle reminders, mood insights & updates', path: '/notifications' },
   { title: 'Settings & Large Text', hint: 'Theme, language & readable text size', path: '/settings' },
 ];
 
@@ -107,6 +113,26 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
       </div>
 
       <div className="top-actions">
+        <button
+          type="button"
+          className="topbar-calm-pill"
+          onClick={() => navigate('/first-aid')}
+          title="Open Emotional First-Aid Room"
+        >
+          <HeartHandshake size={15} aria-hidden="true" />
+          <span>Need Calm?</span>
+        </button>
+
+        <button
+          type="button"
+          className="topbar-help-pill"
+          onClick={() => navigate('/support')}
+          title="Tele-MANAS 14416 & Support Directory"
+        >
+          <PhoneCall size={14} aria-hidden="true" />
+          <span>14416 Help</span>
+        </button>
+
         <div className="search-wrap" ref={searchWrapRef}>
           <div className="search-box" role="search">
             <Search size={16} aria-hidden="true" />
@@ -126,7 +152,7 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
                   handlePick(matches[0].path);
                 }
               }}
-              aria-label="Search SYNQORA"
+              aria-label="Search InfluxNeuro"
             />
             <kbd className="search-kbd">⌘K</kbd>
           </div>
@@ -168,8 +194,9 @@ export function Topbar({ onMenuClick }: { onMenuClick: () => void }) {
         <button
           type="button"
           className="icon-button"
-          aria-label="View Memory & Adventure missions"
-          onClick={() => navigate('/memory-lab')}
+          aria-label="Open notifications"
+          title="Notifications"
+          onClick={() => navigate('/notifications')}
         >
           <Bell size={19} aria-hidden="true" />
           <span className="notification-dot" aria-hidden="true" />

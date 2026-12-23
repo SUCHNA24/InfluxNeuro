@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   ArrowUp,
   ChevronDown,
   Heart,
   Image as ImageIcon,
+  PhoneCall,
   Pin,
   Plus,
   Settings2,
@@ -36,7 +38,7 @@ type CompanionCharacter = {
 
 const CHARACTERS: CompanionCharacter[] = [
   { id: 'dippy', category: 'wisdom', name: 'Dippy', modelLabel: '5-Mode Companion' },
-  { id: 'synqora', category: 'calm', name: 'Synqora', modelLabel: 'Wellness Companion' },
+  { id: 'synqora', category: 'calm', name: 'InfluxNeuro', modelLabel: 'Wellness Companion' },
 ];
 
 const BUDDY_MODES: BuddyMode[] = ['Just Listen', 'Study', 'Motivation', 'Reflection', 'Action'];
@@ -198,6 +200,7 @@ function buildGreeting(name: string, mode: BuddyMode, lang: ChatLanguage): ChatM
 }
 
 export function AIBuddy() {
+  const navigate = useNavigate();
   const [lang, setLang] = useState<ChatLanguage>('en');
   const [mode, setMode] = useState<BuddyMode>('Just Listen');
   const [charIdx, setCharIdx] = useState(0);
@@ -350,7 +353,7 @@ export function AIBuddy() {
               </button>
             ) : (
               <div className="dippy-synqora-orb" onClick={triggerHappyWave}>
-                <img src={buddyPortrait} alt="Synqora 3D neural companion" />
+                <img src={buddyPortrait} alt="InfluxNeuro 3D neural companion" />
               </div>
             )}
           </div>
@@ -437,7 +440,25 @@ export function AIBuddy() {
                       <span>Support &amp; Helpline Care</span>
                     </div>
                   )}
-                  {msg.text}
+                  <p style={{ margin: 0 }}>{msg.text}</p>
+                  {msg.isSafety && (
+                    <div className="dippy-safety-actions">
+                      <a href="tel:14416" className="dippy-safe-btn is-tele">
+                        <PhoneCall size={13} aria-hidden="true" />
+                        <span>Tele-MANAS: 14416</span>
+                      </a>
+                      <a href="tel:112" className="dippy-safe-btn is-emg">
+                        <span>Emergency: 112</span>
+                      </a>
+                      <button
+                        type="button"
+                        className="dippy-safe-btn"
+                        onClick={() => navigate('/support')}
+                      >
+                        <span>Support Directory</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

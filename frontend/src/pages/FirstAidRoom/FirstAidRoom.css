@@ -1,0 +1,477 @@
+.far-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.far-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.far-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: var(--font-extrabold);
+  letter-spacing: 0.9px;
+  color: var(--color-lavender);
+  margin-bottom: 4px;
+}
+
+.far-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.8vw, 31px);
+  font-weight: var(--font-extrabold);
+  color: var(--color-text-primary);
+}
+
+.far-sub {
+  margin-bottom: 0;
+}
+
+.far-help-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-lavender-muted);
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.far-help-pill:hover {
+  background: var(--color-lavender);
+  color: #ffffff;
+}
+
+.far-needs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.far-need-btn {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-bg-elevated);
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.far-need-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-lavender-muted);
+}
+
+.far-need-btn.is-active {
+  border-color: var(--color-lavender);
+  background: var(--color-lavender-lighter);
+}
+
+.far-need-btn.is-urgent.is-active {
+  border-color: #c2556b;
+  background: rgba(194, 85, 107, 0.12);
+}
+
+.far-need-emoji {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.far-need-btn strong {
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.far-response-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.far-main-card,
+.far-support-card,
+.far-reminder-card {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.far-main-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.far-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.far-title-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--color-lavender-lighter);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.far-card-title h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-text-primary);
+}
+
+.far-card-title p {
+  margin: 0;
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.far-prompt-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--color-lavender-lighter);
+  color: var(--color-text-primary);
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+}
+
+.far-prompt-box svg {
+  color: var(--color-lavender);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.far-vent-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.far-vent-box label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-text-secondary);
+}
+
+.far-vent-box textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  padding: 10px 12px;
+  font: inherit;
+  resize: vertical;
+}
+
+.far-breath-widget {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fdf0f5 0%, #f6dce6 100%);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .far-breath-widget {
+  background: linear-gradient(135deg, #351c2a 0%, #271520 100%);
+}
+
+.far-breath-widget.is-running {
+  border-color: var(--color-lavender);
+}
+
+.far-breath-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.far-breath-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: var(--font-extrabold);
+  color: var(--color-lavender);
+  text-transform: uppercase;
+}
+
+.far-breath-info strong {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+}
+
+.far-breath-info small {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.far-breath-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.far-btn-primary {
+  border: 0;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #974366, #792d4d);
+  color: #ffffff;
+  padding: 10px 18px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.far-btn-secondary {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  padding: 10px 16px;
+  font-size: var(--text-md);
+  font-weight: var(--font-bold);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.far-btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.far-steps-block h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+
+.far-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.far-step-btn {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-bg);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.far-step-btn.is-done {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.far-step-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.far-step-box.checked {
+  background: #4caa8c;
+  border-color: #4caa8c;
+}
+
+.far-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Right Side Support Column */
+.far-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.far-support-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.far-support-card.is-highlighted {
+  border-color: #c2556b;
+  box-shadow: 0 0 0 2px rgba(194, 85, 107, 0.14);
+}
+
+.far-support-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #b4425c;
+}
+
+[data-theme="dark"] .far-support-head {
+  color: #f39cb0;
+}
+
+.far-support-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.far-support-card p {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.far-helpline-box {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.far-helpline-box strong {
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+}
+
+.far-helpline-box span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.far-call-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.far-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: #4caa8c;
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  text-decoration: none;
+}
+
+.far-call-btn.is-emergency {
+  background: #b4425c;
+}
+
+.far-directory-link {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.far-reminder-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.far-reminder-card svg {
+  color: var(--color-lavender);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.far-reminder-card h4 {
+  margin: 0 0 4px;
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+}
+
+.far-reminder-card p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .far-response-grid {
+    grid-template-columns: 1fr;
+  }
+}

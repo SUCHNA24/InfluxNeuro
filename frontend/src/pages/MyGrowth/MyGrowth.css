@@ -279,3 +279,347 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Personal Observation Card & Wellness Journey */
+.mg-observation-card {
+  background: linear-gradient(135deg, #fdf0f5 0%, #f6dde7 100%);
+  border: 1px solid var(--color-lavender-muted);
+  border-radius: 20px;
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme="dark"] .mg-observation-card {
+  background: linear-gradient(135deg, #341b29 0%, #26141f 100%);
+}
+
+.mg-obs-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-elevated);
+  color: var(--color-lavender);
+  font-size: var(--text-xs);
+  font-weight: var(--font-extrabold);
+}
+
+.mg-obs-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  line-height: 1.45;
+}
+
+.mg-obs-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mg-obs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: var(--radius-full);
+  border: 0;
+  background: linear-gradient(135deg, #974366, #792d4d);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.mg-obs-btn.is-added {
+  background: #4caa8c;
+}
+
+.mg-obs-caveat {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.mg-journey-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.mg-card-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mg-chip-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-lavender-lighter);
+  color: var(--color-lavender);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+}
+
+.mg-sleep-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  height: 165px;
+  align-items: end;
+}
+
+.mg-sleep-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+}
+
+.mg-sleep-bars {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+}
+
+.mg-bar-sleep,
+.mg-bar-stress {
+  width: 12px;
+  border-radius: 6px 6px 0 0;
+}
+
+.mg-bar-sleep {
+  background: #6898c8;
+}
+
+.mg-bar-stress {
+  background: #d26d8d;
+}
+
+.mg-sleep-col span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.mg-move-dot {
+  color: #4caa8c;
+  display: inline-flex;
+}
+
+.mg-mini-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.mg-mini-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-sleep,
+.dot-stress {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-sleep { background: #6898c8; }
+.dot-stress { background: #d26d8d; }
+
+.mg-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mg-check-row {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.mg-check-row.is-done {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.mg-check-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.mg-check-dot.checked {
+  background: #4caa8c;
+  border-color: #4caa8c;
+}
+
+.mg-goal-form {
+  display: flex;
+  gap: 8px;
+}
+
+.mg-goal-form input {
+  flex: 1;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  padding: 8px 11px;
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.mg-goal-form button {
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-lavender);
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+}
+
+.mg-social-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.mg-social-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mg-social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+
+.mg-social-chip.is-done {
+  border-color: #4caa8c;
+  background: rgba(76, 170, 140, 0.14);
+  color: #2f7d63;
+}
+
+[data-theme="dark"] .mg-social-chip.is-done {
+  color: #7ee3bf;
+}
+
+.mg-reflections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mg-reflection-item {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  padding: 10px 12px;
+}
+
+.mg-reflection-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  margin-bottom: 3px;
+}
+
+.mg-reflection-top strong {
+  color: var(--color-lavender);
+}
+
+.mg-reflection-top span {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.mg-reflection-item p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+}
+
+.mg-toggle-summary,
+.mg-copy-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.mg-summary-text {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.mg-summary-hidden {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

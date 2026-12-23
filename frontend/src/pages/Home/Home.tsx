@@ -8,7 +8,9 @@ import {
   Flame,
   Gamepad2,
   Heart,
+  HeartHandshake,
   MessageCircle,
+  PhoneCall,
   Ribbon,
   ShieldCheck,
   SkipForward,
@@ -73,7 +75,7 @@ export function Home() {
         <div className="hr-header-actions">
           <Link to="/explore" className="hr-explore-pill">
             <Compass size={15} aria-hidden="true" />
-            <span>Explore SYNQORA</span>
+            <span>Explore InfluxNeuro</span>
           </Link>
           <span className="hr-date-pill">{todayLabel}</span>
         </div>
@@ -84,10 +86,18 @@ export function Home() {
         <button
           type="button"
           className="hr-quick-btn is-primary"
-          onClick={() => navigate('/memory-lab/game/Memory Sequence')}
+          onClick={() => navigate('/first-aid')}
+        >
+          <HeartHandshake size={17} aria-hidden="true" />
+          <span>Emotional First-Aid Room</span>
+        </button>
+        <button
+          type="button"
+          className="hr-quick-btn"
+          onClick={() => navigate('/memory-lab')}
         >
           <Brain size={17} aria-hidden="true" />
-          <span>Play Memory Game</span>
+          <span>Play Memory Games</span>
         </button>
         <button
           type="button"
@@ -95,15 +105,7 @@ export function Home() {
           onClick={() => navigate('/ai-buddy')}
         >
           <MessageCircle size={17} aria-hidden="true" />
-          <span>Talk to Dippy (5 Modes)</span>
-        </button>
-        <button
-          type="button"
-          className="hr-quick-btn"
-          onClick={() => navigate('/mind-check')}
-        >
-          <Heart size={17} aria-hidden="true" />
-          <span>Quick Mood Check-in</span>
+          <span>Talk to Dippy</span>
         </button>
         <button
           type="button"
@@ -111,15 +113,15 @@ export function Home() {
           onClick={() => navigate('/mind-motion')}
         >
           <Wind size={17} aria-hidden="true" />
-          <span>3-Min Breathing</span>
+          <span>Mood &amp; 3D Brain</span>
         </button>
         <button
           type="button"
           className="hr-quick-btn"
-          onClick={() => navigate('/my-growth')}
+          onClick={() => navigate('/support')}
         >
-          <Trophy size={17} aria-hidden="true" />
-          <span>3D Brain &amp; Growth</span>
+          <PhoneCall size={17} aria-hidden="true" />
+          <span>Help &amp; Tele-MANAS (14416)</span>
         </button>
       </section>
 
@@ -280,7 +282,7 @@ export function Home() {
       <footer className="hr-safety-footer">
         <ShieldCheck size={16} aria-hidden="true" />
         <span>
-          SYNQORA supports cognitive wellness and everyday habits—it is not a medical, diagnostic,
+          InfluxNeuro supports cognitive wellness and everyday habits—it is not a medical, diagnostic,
           or therapy service.
         </span>
       </footer>

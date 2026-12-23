@@ -376,6 +376,40 @@
   color: #b7322c;
 }
 
+.dippy-safety-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.dippy-safe-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #d98d88;
+  background: #ffffff;
+  color: #7c1f1b;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dippy-safe-btn.is-tele {
+  background: #3d9979;
+  border-color: #3d9979;
+  color: #ffffff;
+}
+
+.dippy-safe-btn.is-emg {
+  background: #b7322c;
+  border-color: #b7322c;
+  color: #ffffff;
+}
+
 .dippy-timestamp {
   position: relative;
   z-index: 2;

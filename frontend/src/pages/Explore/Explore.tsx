@@ -12,6 +12,7 @@ import {
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
+import synqoraLogo from '../../assets/synqora-logo.png';
 import './Explore.css';
 
 const PROBLEMS = [
@@ -92,6 +93,68 @@ const ROADMAP = [
   { phase: 'PHASE 3', title: 'All ages', desc: 'Older Adult Mode, voice, caregiver features.' },
   { phase: 'PHASE 4', title: 'Research', desc: 'University and expert partnerships.' },
   { phase: 'PHASE 5', title: 'Global', desc: 'More languages, regional privacy compliance.' },
+];
+
+const RESEARCH_APPROACHES = [
+  {
+    approach: 'Cognitive Behavioural Therapy (CBT)',
+    involves: 'Exploring relationships between thoughts, emotions and behaviours',
+    feature: 'Thought Explorer',
+    route: '/mind-check',
+  },
+  {
+    approach: 'Behavioural Activation',
+    involves: 'Planning manageable, meaningful activities',
+    feature: 'Small Steps',
+    route: '/mind-check',
+  },
+  {
+    approach: 'Mindfulness',
+    involves: 'Paying attention to present experiences',
+    feature: 'Mindful Moments',
+    route: '/mind-motion',
+  },
+  {
+    approach: 'Problem-Solving Therapy',
+    involves: 'Breaking problems into manageable steps',
+    feature: 'Problem Solver',
+    route: '/mind-check',
+  },
+  {
+    approach: 'Emotional Regulation',
+    involves: 'Recognising and managing emotional responses',
+    feature: 'Emotion Skills',
+    route: '/first-aid',
+  },
+  {
+    approach: 'Interpersonal Therapy (IPT)',
+    involves: 'Addressing relationship and interpersonal difficulties',
+    feature: 'Connection Journey',
+    route: '/support',
+  },
+];
+
+const RESEARCH_FINDINGS = [
+  {
+    source: 'Meta-analysis of 176 RCTs',
+    summary:
+      'Found small average effects on depressive and generalised anxiety symptoms for mental health apps, with larger effects in some outcomes when CBT features or chatbot technology were included.',
+  },
+  {
+    source: 'Systematic review in young people',
+    summary:
+      'Found promising evidence for guided digital interventions across depression, anxiety, and stress, while noting limitations in long-term follow-up evidence.',
+  },
+  {
+    source: '2025 Digital Behavioural Activation Review',
+    summary:
+      'Found improvements in depressive symptoms at short- and medium-term follow-ups, though sustained 12-month benefits were not established.',
+  },
+  {
+    source: 'WHO Adolescent & Psychological Guidance',
+    summary:
+      'Supports emotional regulation, mindfulness, problem-solving, stress management, and structured therapies like CBT/BA/IPT—delivered responsibly alongside human care.',
+  },
 ];
 
 export function Explore() {
@@ -183,7 +246,10 @@ export function Explore() {
       <section className="ex-hero" aria-labelledby="ex-hero-title">
         <canvas ref={canvasRef} className="ex-hero-canvas" aria-hidden="true" />
         <div className="ex-hero-inner">
-          <span className="ex-pill">AI-POWERED COGNITIVE WELLNESS</span>
+          <div className="ex-hero-brand">
+            <img src={synqoraLogo} alt="InfluxNeuro logo" className="ex-hero-logo" />
+            <span className="ex-pill">AI-POWERED COGNITIVE WELLNESS</span>
+          </div>
           <h1 id="ex-hero-title">
             Beyond <span>Brain Games</span>
           </h1>
@@ -240,7 +306,7 @@ export function Explore() {
       <section className="ex-trust-banner" aria-label="Safety and transparency">
         <ShieldCheck size={20} aria-hidden="true" />
         <p>
-          <strong>Built for cognitive wellness, never medical diagnosis:</strong> SYNQORA is not a
+          <strong>Built for cognitive wellness, never medical diagnosis:</strong> InfluxNeuro is not a
           medical, diagnostic, or therapy service. Practice metrics reflect task-specific activity,
           and crisis language in AI Buddy immediately directs to human support and helplines.
         </p>
@@ -253,7 +319,7 @@ export function Explore() {
             Memory is personal. <span>So is support.</span>
           </h2>
           <p>
-            People forget for many reasons, and SYNQORA never assumes a medical cause. It helps you
+            People forget for many reasons, and InfluxNeuro never assumes a medical cause. It helps you
             notice patterns and practise what matters.
           </p>
         </div>
@@ -366,6 +432,55 @@ export function Explore() {
             </article>
           ))}
         </div>
+      </section>
+
+      {/* Research-Backed Psychological Approaches & Evidence */}
+      <section className="ex-two-col" aria-label="Research-backed psychological approaches and evidence">
+        <article className="ex-panel">
+          <h2>
+            Psychological <span>Approaches Integrated</span>
+          </h2>
+          <p className="ex-panel-sub">
+            The WHO recommends structured interventions (CBT, behavioural activation, IPT, and
+            problem-solving) for moderate-to-severe depression. InfluxNeuro adapts self-guided skill
+            exercises for everyday wellness — it does not claim to deliver clinical therapy.
+          </p>
+          <div className="ex-approach-list">
+            {RESEARCH_APPROACHES.map((item) => (
+              <button
+                key={item.feature}
+                type="button"
+                className="ex-approach-row"
+                onClick={() => navigate(item.route)}
+              >
+                <div>
+                  <strong>{item.approach}</strong>
+                  <span>{item.involves}</span>
+                </div>
+                <span className="ex-feature-badge">{item.feature}</span>
+              </button>
+            ))}
+          </div>
+        </article>
+
+        <article className="ex-panel">
+          <h2>
+            What Research Says <span>About Digital Wellness</span>
+          </h2>
+          <p className="ex-panel-sub">
+            Evidence depends on intervention design, population, guidance level, and study quality.
+            These findings motivate exploring these methods — they do not prove InfluxNeuro itself will
+            produce the same outcomes.
+          </p>
+          <div className="ex-findings-list">
+            {RESEARCH_FINDINGS.map((f) => (
+              <div className="ex-finding-card" key={f.source}>
+                <strong>{f.source}</strong>
+                <p>{f.summary}</p>
+              </div>
+            ))}
+          </div>
+        </article>
       </section>
 
       {/* Pricing & Responsible AI */}
