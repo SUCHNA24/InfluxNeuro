@@ -1,1 +1,1 @@
-# Synqora
+# InfluxNeuro
